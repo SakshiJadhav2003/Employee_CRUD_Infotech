@@ -4,65 +4,64 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Welcome | Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(135deg, #7A30D6, #B54CF3);
-            font-family: 'Poppins', sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            color: white;
-        }
+<title>Home Page</title>
+<style>
+    body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
 
-        .dashboard-container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 60px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-        }
+.container {
+    background: #ffffff;
+    padding: 50px 60px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    text-align: center;
+}
 
-        .dashboard-container h1 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
+h1 {
+    
+    color:white ;
+     font-size: 25px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    
+}
 
-        .dashboard-container p {
-            font-size: 18px;
-            margin-bottom: 40px;
-        }
+button {
+    width: 260px;
+    padding: 14px;
+    margin: 15px 0;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    transition: 0.3s;
+}
 
-        .btn {
-            display: inline-block;
-            background: white;
-            color: #7A30D6;
-            padding: 12px 30px;
-            margin: 10px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s ease;
-            font-size: 16px;
-        }
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
 
-        .btn:hover {
-            background: #f0e6ff;
-            transform: scale(1.05);
-        }
-    </style>
+a {
+    text-decoration: none;
+}
+    
+</style>
+</head>
 <body>
-<div class="dashboard-container">
-        <h1>Welcome to Our Application</h1>
-        <p>Start your journey by logging in or registering a new account.</p>
-        <a href="login" class="btn">Admin Login</a>
-        <a href="register" class="btn">Register</a>
-        <a href="studentlogin" class="btn">Student Login</a>
-        <a href="registeradmin" class="btn">Admin Registration</a>
-    </div>
+<div class="container">
+<h1>Home page</h1>
+<a href="register"><button>Register Employee</button></a>
+<a href="viewEmployee"><button>View Employee Details</button></a>
+</div>
 </body>
 </html>

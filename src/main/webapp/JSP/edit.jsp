@@ -4,137 +4,107 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Edit page</title>
+<title>Edit Page</title>
 <style>
-  * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Poppins', sans-serif;
-        }
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-        body {
-            height: 100vh;
-            background-color: #7A30D6; /* Purple */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    form {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        width: 380px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
 
-        .container {
-            display: flex;
-            width: 800px;
-            height: 600px;
-            background: white;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-            overflow: hidden;
-        }
+    h2 {
+    
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
-        .form-section {
-            flex: 1;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
 
-        .form-section h2 {
-            margin-bottom: 20px;
-            color: #333;
-            border-bottom: 2px solid #7A30D6;
-            display: inline-block;
-        }
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #185a9d;
+        box-shadow: 0 0 5px rgba(24, 90, 157, 0.5);
+    }
 
-        .form-section input {
-            border: none;
-            border-bottom: 2px solid #7A30D6;
-            margin-bottom: 20px;
-            padding: 10px 5px;
-            font-size: 16px;
-            outline: none;
-            width: 100%;
-        }
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
 
-        .form-section a {
-            color: #7A30D6;
-            text-decoration: none;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
+    input[type="submit"]:hover {
+        opacity: 0.9;
+    }
+    
+    .btn {
+    display: block;
+    width: 94%;
+    padding: 12px;
+    margin-top: 12px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        .form-section button {
-            background-color: #7A30D6;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .form-section p {
-            margin-top: 20px;
-            font-size: 14px;
-        }
-
-        .form-section p a {
-            color: #7A30D6;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .image-section {
-            flex: 1;
-            background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c') no-repeat center center;
-            background-size: cover;
-            position: relative;
-        }
-
-        .image-section::after {
-            content: "";
-            position: absolute;
-            background: rgba(122, 48, 214, 0.6);
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-        }
-
-        .image-text {
-            position: absolute;
-            color: white;
-            z-index: 1;
-            bottom: 50px;
-            left: 30px;
-        }
-
-        .image-text h1 {
-            font-size: 24px;
-            font-weight: 600;
-        }
-
-        .image-text p {
-            font-size: 16px;
-        }
-
-    </style>
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+    
+    
+</style>
 </head>
 <body>
-<h2>Update Data</h2>
-<div class="container">
-        <div class="form-section">
-            <h2>Register</h2>
-            <form action="update">
-                <input type="number" placeholder="RollNo" name="rollno"  value=${st.rollno} required>
-                <input type="text" placeholder="Full Name" name="sname" value=${st.sname} required>
-                <input type="email" placeholder="Email" name="email" value=${st.email} required>
-                <input type="number" placeholder="Contact" name="contact"value=${st.contact} required>
-                <input type="number" placeholder="Marks" name="marks" value=${st.marks} required>
-                <input type="text" placeholder="Username" name="username" value=${st.username} required>
-                <input type="password" placeholder="Password" name="password" value=${st.password} required>
-                
-                <button type="submit">Update</button>
-            </form>
+<form action="update" method="post">
+<h2>Edit Employee</h2>
+
+    <input type="hidden" name="id" value="${emp.id}" />
+
+    Name: <input type="text" name="name" value="${emp.name}" /><br><br>
+    Email: <input type="text" name="email" value="${emp.email}" /><br><br>
+    Contact: <input type="text" name="contact" value="${emp.contact}" /><br><br>
+    Department: <input type="text" name="department" value="${emp.department}" /><br><br>
+
+    <input type="submit" value="Update Employee" />
+     <a href="viewEmployee" class="btn">Back</a>
+</form>
+
 </body>
 </html>
